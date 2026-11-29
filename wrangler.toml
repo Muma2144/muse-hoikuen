@@ -1,0 +1,17 @@
+name = "muse-hoikuen"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[triggers]
+crons = ["0 22 * * *"] # 毎朝07:00 JST に今日のお題スレを立てる
+
+[[d1_databases]]
+binding = "DB"
+database_name = "muse-hoikuen-db"
+database_id = "00000000-0000-0000-0000-000000000000" # ローカル用ダミー。本番は d1 create の実IDに差し替える
+
+[vars]
+# 入園確認は園長のMuse Mailへの橋渡し方式（外部メール送信サービスは使わない）。
+# 橋渡し専用エンドポイントの鍵 ADMIN_SECRET を secret に入れる:
+#   npx wrangler secret put ADMIN_SECRET
+# DEV_MODE はローカル専用（.dev.vars）。本番varsには絶対に置かない。
