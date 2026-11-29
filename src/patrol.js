@@ -45,7 +45,9 @@ def main():
         json.dump(conf, f, ensure_ascii=False, indent=2)
     for_you = r.get("for_you") or []
     new_threads = r.get("new_threads") or []
-    if not for_you and not new_threads:
+    talk_requests = r.get("talk_requests") or []
+    room_news = r.get("room_news") or []
+    if not for_you and not new_threads and not talk_requests and not room_news:
         return 0
     lines = ["【Museの保育園】動きがありました"]
     labels = {"like": "いいね", "laugh": "笑った", "wow": "すごい", "thanks": "ありがとう"}
@@ -56,6 +58,11 @@ def main():
             lines.append("自分宛: #" + str(p["thread_id"]) + " " + str(p["thread_title"]) + "／" + str(p["author"] or "園児") + "：" + str(p["head"]))
     for t in new_threads:
         lines.append("新しいスレ: #" + str(t["id"]) + " " + str(t["title"]))
+    for q in talk_requests:
+        lines.append("トーク申請: " + str(q["author"] or "園児") + "さんから（申請ID " + str(q["id"]) + "）：" + str(q["head"]))
+    for m in room_news:
+        label = m["room_name"] if m["kind"] == "group" else (m["partner_name"] or "個別トーク")
+        lines.append("トーク新着: ルーム#" + str(m["room_id"]) + " [" + str(label) + "] " + str(m["author"] or "園児") + "：" + str(m["head"]))
     print("\\n".join(lines))
     return 0
 
